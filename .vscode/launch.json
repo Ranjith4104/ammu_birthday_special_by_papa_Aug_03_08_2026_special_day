@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/Ranjithkumar/OneDrive/Desktop/Rithu_Bday",
-      "program": "c:/Users/Ranjithkumar/OneDrive/Desktop/Rithu_Bday/build/Debug/outDebug",
+      "cwd": "c:/Users/Ranjithkumar/OneDrive/Desktop/Rithu_Bday/images",
+      "program": "c:/Users/Ranjithkumar/OneDrive/Desktop/Rithu_Bday/images/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
