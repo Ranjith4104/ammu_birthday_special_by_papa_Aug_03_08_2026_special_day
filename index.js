@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     
     for(let i=1;i<=24;i++){
     
-        images.push(`images/img${i}.jpeg`);
+        images.push(`Images/img${i}.jpeg`);
     
     }
     
