@@ -1,0 +1,765 @@
+:root{
+
+    --bg-main:#fff0f3;
+    --env-color:#f7e6e9;
+    --env-fold:#e8d4d9;
+    --accent:#a35d5d;
+    --text-dark:#1a1a1a;
+
+}
+
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+
+body{
+
+    background:
+    linear-gradient(
+        rgba(255,240,243,.65),
+        rgba(255,224,230,.65)
+    ),
+    url("images/img25.jpeg");
+
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+
+    font-family:'Montserrat',sans-serif;
+
+
+    width:100vw;
+    height:100vh;
+
+
+    overflow:hidden;
+
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+
+
+
+
+
+/* =====================
+        ENVELOPE
+===================== */
+
+
+#envelope-overlay{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:100;
+
+    transition:opacity 2s ease;
+
+}
+
+
+
+.envelope-wrapper{
+
+    perspective:1000px;
+    cursor:pointer;
+
+}
+
+
+
+.envelope{
+
+    width:350px;
+    height:250px;
+
+    background:var(--env-color);
+
+    position:relative;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.25);
+
+}
+
+
+
+
+
+
+.flap{
+
+    position:absolute;
+
+    width:0;
+    height:0;
+
+    border-style:solid;
+
+}
+
+
+
+.top-flap{
+
+    top:0;
+    left:0;
+
+    border-width:
+    125px 175px 0 175px;
+
+
+    border-color:
+    var(--env-fold)
+    transparent
+    transparent
+    transparent;
+
+
+    transform-origin:top;
+
+    transition:.8s;
+
+    z-index:4;
+
+}
+
+
+
+
+
+.left-flap{
+
+    top:0;
+    left:0;
+
+
+    border-width:
+    125px 0 125px 175px;
+
+
+    border-color:
+    transparent
+    transparent
+    transparent
+    var(--env-color);
+
+}
+
+
+
+
+.right-flap{
+
+    top:0;
+    right:0;
+
+
+    border-width:
+    125px 175px 125px 0;
+
+
+    border-color:
+    transparent
+    var(--env-color)
+    transparent
+    transparent;
+
+}
+
+
+
+
+
+.letter{
+
+    position:absolute;
+
+    bottom:5px;
+    left:10px;
+
+
+    width:330px;
+    height:230px;
+
+
+    background:white;
+
+
+    padding:25px;
+
+
+    text-align:center;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-around;
+
+
+    font-family:'Playfair Display',serif;
+
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.15);
+
+
+    transition:
+    transform 1s ease .8s;
+
+}
+
+
+
+
+.to{
+
+    font-size:1rem;
+
+}
+
+
+
+
+
+.subject{
+
+    color:#a35d5d;
+
+    font-size:1.5rem;
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+.song-intro h2{
+
+
+    color:#a35d5d;
+
+
+    font-family:'Dancing Script',cursive;
+
+
+    font-size:1.4rem;
+
+}
+
+
+
+
+
+.song-intro p{
+
+
+    color:#555;
+
+
+    font-size:.8rem;
+
+
+    font-style:italic;
+
+}
+
+
+
+
+
+
+/* BUTTONS */
+
+
+#open-btn,
+#play-music{
+
+
+    background:#a35d5d;
+
+
+    color:white;
+
+
+    border:none;
+
+
+    padding:10px 22px;
+
+
+    border-radius:30px;
+
+
+    cursor:pointer;
+
+
+    font-weight:600;
+
+
+    margin:4px;
+
+
+    transition:.3s;
+
+}
+
+
+
+#open-btn:hover,
+#play-music:hover{
+
+
+    background:#7f4242;
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+
+
+
+.open-env .top-flap{
+
+    transform:rotateX(180deg);
+
+}
+
+
+
+
+
+.open-env .letter{
+
+
+    transform:
+
+    translateY(-200px)
+
+    rotate(-3deg);
+
+
+    z-index:5;
+
+}
+
+
+
+
+
+
+.fade-out-intro{
+
+    opacity:0!important;
+
+    pointer-events:none;
+
+}
+
+
+
+.hidden{
+
+    display:none!important;
+
+}
+
+
+
+
+
+
+
+
+/* =====================
+      PHOTO HEART
+===================== */
+
+
+
+#main-stage{
+
+
+    position:fixed;
+
+    inset:0;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+
+
+#collage-area{
+
+
+    position:relative;
+
+
+    width:900px;
+
+
+    height:80vh;
+
+
+}
+
+
+
+
+
+
+
+.heart-photo{
+
+
+    position:absolute;
+
+
+    width:90px;
+
+
+    height:110px;
+
+
+    background:white;
+
+
+    padding:6px 6px 20px;
+
+
+    opacity:0;
+
+
+    box-shadow:
+
+    0 5px 15px rgba(0,0,0,.3);
+
+
+
+    transition:.5s;
+
+}
+
+
+
+
+
+
+.heart-photo img{
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+    object-fit:cover;
+
+}
+
+
+
+
+
+.heart-photo:hover{
+
+
+    transform:
+
+    translate(-50%,-50%)
+
+    scale(2.5)!important;
+
+
+
+    z-index:999;
+
+}
+
+
+
+
+
+
+
+
+
+
+/* =====================
+ FLOATING WORDS
+===================== */
+
+
+
+#popping-words-container{
+
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+
+
+
+.popping-word{
+
+
+    position:absolute;
+
+
+    font-family:'Dancing Script',cursive;
+
+
+    color:#a35d5d;
+
+
+    animation:
+
+    floatUp 4s forwards;
+
+}
+
+
+
+
+
+
+@keyframes floatUp{
+
+
+0%{
+
+opacity:0;
+
+transform:
+scale(.5)
+translateY(20px);
+
+}
+
+
+
+20%{
+
+opacity:1;
+
+}
+
+
+
+80%{
+
+opacity:1;
+
+}
+
+
+
+100%{
+
+opacity:0;
+
+transform:
+translateY(-80px);
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================
+      FINAL SCREEN
+===================== */
+
+
+
+#final-screen{
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+
+    background:
+
+
+    linear-gradient(
+
+    rgba(255,240,243,.8),
+
+    rgba(255,224,230,.8)
+
+    ),
+
+
+    url("images/img25.jpeg");
+
+
+
+    background-size:cover;
+
+
+
+    z-index:2000;
+
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+
+
+    clip-path:
+
+    inset(0 50% 0 50%);
+
+
+
+
+    transition:
+
+    clip-path 2.5s ease;
+
+}
+
+
+
+
+
+
+#final-screen.open-screen{
+
+
+    clip-path:
+
+    inset(0 0 0 0);
+
+}
+
+
+
+
+
+.final-content{
+
+
+    text-align:center;
+
+
+
+    opacity:0;
+
+
+
+    transform:scale(.8);
+
+
+
+    transition:2s;
+
+}
+
+
+
+
+
+.open-screen .final-content{
+
+
+    opacity:1;
+
+
+    transform:scale(1);
+
+}
+
+
+
+
+
+
+.final-content p{
+
+
+    color:#a35d5d;
+
+
+    font-size:1.7rem;
+
+
+    font-style:italic;
+
+}
+
+
+
+
+
+.final-content h3{
+
+
+    margin-top:30px;
+
+
+    color:#a35d5d;
+
+
+    font-size:3rem;
+
+
+    font-family:'Playfair Display',serif;
+
+}
